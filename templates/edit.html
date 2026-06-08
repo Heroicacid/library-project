@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Rating</title>
+</head>
+<body>
+    {% for book in books %}
+    {% if book.id == id %}
+    <p>Book Name: {{ book.title }}</p>
+    <p>Current rating: {{ book.rating }}</p>
+    <form action="{{ url_for('edit', id = book.id) }}" method="POST">
+        <input name="rating" placeholder="new rating">
+        <button >Change Rating</button>
+    </form>
+    {% endif %}
+    {% endfor %}
+
+
+</body>
+</html>
